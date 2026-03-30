@@ -1,0 +1,44 @@
+## Syntax highlighting for TSX (TypeScript + JSX).
+
+syntax tsx "\.tsx$"
+header "^#!.*\bts-node\b"
+comment "//"
+
+# JSX tags and attributes.
+color brightyellow start="<" end=">"
+color magenta "[[:space:]]+[A-Za-z_][A-Za-z0-9_:-]*="
+
+# Keywords.
+color brightgreen "\<(abstract|accessor|any|as|assert|asserts|async|await|bigint|boolean|break|case|catch|class|const|constructor|continue|debugger|declare|default|defer|delete|do|else|enum|export|extends|false|finally|for|from|function|get|global|if|implements|import|in|infer|instanceof|interface|intrinsic|is|keyof|let|module|namespace|never|new|null|number|object|of|out|override|package|private|protected|public|readonly|require|return|satisfies|set|static|string|super|switch|symbol|this|throw|true|try|type|typeof|undefined|unique|unknown|using|var|void|while|with|yield)\>"
+
+# Types and builtins.
+color brightred "\<(Array|Boolean|Date|Error|Function|Map|Math|Number|Object|Promise|Record|RegExp|Set|String|Symbol|WeakMap|WeakSet)\>"
+
+# Decorators.
+color brightblue "@[A-Za-z_][A-Za-z0-9_]*"
+
+# Numbers.
+color cyan "\<[-+]?(0[bB][01]+|0[oO][0-7]+|0[xX][[:xdigit:]]+|[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)\>"
+
+# Strings and template interpolation.
+color brightmagenta "\"([^\"\\]|\\.)*\"|'([^'\\]|\\.)*'|`([^`\\]|\\.)*`"
+color brightwhite,blue start="\$\{" end="\}"
+
+# Function and method names.
+color brightcyan "[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\("
+
+# Comments and reminders.
+color brightblue "(^|[[:blank:]])//.*"
+color brightblue start="/\*" end="\*/"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# URLs.
+color brightblue "\<https?://\S+\>"

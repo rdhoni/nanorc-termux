@@ -1,0 +1,40 @@
+## Syntax highlighting for TOML.
+
+syntax toml "\.toml$"
+comment "#"
+
+# Tables and array-of-tables.
+color brightyellow "^[[:space:]]*\[[^][]+\]"
+color brightyellow "^[[:space:]]*\[\[[^][]+\]\]"
+
+# Keys (bare and quoted) before '='.
+color brightgreen "^[[:space:]]*[A-Za-z0-9_.-]+[[:space:]]*="
+color brightgreen "^[[:space:]]*\"([^\"\\]|\\.)*\"[[:space:]]*="
+color brightgreen "^[[:space:]]*'[^']*'[[:space:]]*="
+
+# Booleans.
+color cyan "\<(true|false)\>"
+
+# Numbers.
+color cyan "\<[-+]?(0x[[:xdigit:]]+|0o[0-7]+|0b[01]+|[0-9]+(_[0-9]+)*)(\.[0-9]+(_[0-9]+)*)?([eE][-+]?[0-9]+(_[0-9]+)*)?\>"
+
+# Date/time (RFC 3339 subset).
+color brightcyan "\<[0-9]{4}-[0-9]{2}-[0-9]{2}([Tt ][0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?)?\>"
+
+# Strings (basic, literal, multiline).
+color brightmagenta "\"([^\"\\]|\\.)*\"|'''(.|\n)*?'''|\"\"\"(.|\n)*?\"\"\"|'[^']*'"
+
+# Comments and reminders.
+color brightblue "^[[:space:]]*#.*$"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# URLs.
+color brightblue "\<https?://\S+\>"

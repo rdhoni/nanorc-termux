@@ -1,0 +1,42 @@
+## Syntax highlighting for Swift.
+
+syntax swift "\.swift$"
+comment "//"
+
+# Declaration keywords.
+color brightgreen "\<(associatedtype|class|deinit|enum|extension|fileprivate|func|import|init|inout|internal|let|open|operator|private|protocol|public|static|struct|subscript|typealias|var)\>"
+
+# Statement keywords.
+color brightgreen "\<(break|case|continue|default|defer|do|else|fallthrough|for|guard|if|in|repeat|return|switch|where|while)\>"
+
+# Expressions and types.
+color brightgreen "\<(as|Any|catch|false|is|nil|rethrows|super|self|Self|throw|throws|true|try)\>"
+
+# Contextual keywords.
+color brightyellow "\<(associativity|convenience|dynamic|didSet|final|get|infix|indirect|lazy|left|mutating|none|nonmutating|optional|override|postfix|precedence|prefix|Protocol|required|right|set|Type|unowned|weak|willSet|actor|any|macro|some|package|nonisolated|isolated|async|await)\>"
+
+# Compiler directives and special identifiers.
+color brightcyan "#(available|column|dsohandle|error|file|fileID|filePath|function|if|elseif|else|endif|line|selector|sourceLocation|warning)\>"
+
+# Numbers.
+color cyan "\<[-+]?(0b[01]+|0o[0-7]+|0x[[:xdigit:]]+|[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)\>"
+
+# Strings.
+color brightmagenta "\"([^\"\\]|\\.)*\"|\"\"\"(.|\n)*?\"\"\""
+
+# Function names.
+color brightcyan "[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\("
+
+# Comments and reminders.
+color brightblue "(^|[[:blank:]])//.*"
+color brightblue start="/\*" end="\*/"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# URLs.
+color brightblue "\<https?://\S+\>"

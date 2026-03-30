@@ -1,0 +1,42 @@
+## Syntax highlighting for JSX.
+
+syntax jsx "\.jsx$"
+header "^#!.*\bnode\b"
+comment "//"
+
+# JSX tags and attributes.
+color brightyellow start="<" end=">"
+color magenta "[[:space:]]+[A-Za-z_][A-Za-z0-9_:-]*="
+
+# JavaScript keywords.
+color brightgreen "\<(async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|function|if|import|in|instanceof|let|new|of|return|super|switch|this|throw|try|typeof|var|void|while|with|yield)\>"
+
+# Literals and builtins.
+color cyan "\<(true|false|null|undefined|NaN)\>"
+color brightred "\<(Array|Boolean|Date|Error|Function|Map|Math|Number|Object|Promise|RegExp|Set|String|Symbol)\>"
+
+# Numbers.
+color cyan "\<[-+]?(0[bB][01]+|0[oO][0-7]+|0[xX][[:xdigit:]]+|[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)\>"
+
+# Strings and template interpolation.
+color brightmagenta "\"([^\"\\]|\\.)*\"|'([^'\\]|\\.)*'|`([^`\\]|\\.)*`"
+color brightwhite,blue start="\$\{" end="\}"
+
+# Function names.
+color brightcyan "[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\("
+
+# Comments and reminders.
+color brightblue "(^|[[:blank:]])//.*"
+color brightblue start="/\*" end="\*/"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# URLs.
+color brightblue "\<https?://\S+\>"

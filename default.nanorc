@@ -1,0 +1,45 @@
+## This is an example of a default syntax.  The default syntax is used for
+## files that do not match any other syntax.
+
+syntax default
+comment "#"
+
+# Spaces in front of tabs.
+color ,red " +	+"
+
+# Nano's release motto, then name plus version.
+color italic,lime "\<[Nn]ano [1-8]\.[0-9][-.[:alnum:]]* "[^"]+""
+color brightred "\<(GNU )?[Nn]ano [1-8]\.[0-9][-.[:alnum:]]*\>"
+
+# Dates
+color latte "\<[12][0-9]{3}\.(0[1-9]|1[012])\.(0[1-9]|[12][0-9]|3[01])\>"
+
+# Email addresses.
+color magenta "<[[:alnum:].%_+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}>"
+
+# URLs.
+color lightblue "\<https?://\S+\.\S+[^])>[:space:],.]"
+
+# Bracketed captions in certain config files.
+color brightgreen "^\[[^][]+\]$"
+
+# Comments.
+color cyan "^[[:blank:]]*#.*"
+
+# Make hard (non-breaking) spaces noticeable.
+color ,#444 " "
+
+# Control codes.
+color orange "[[:cntrl:]]"
+
+# Reminders.
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# Generic numbers.
+color cyan "\<[-+]?(0x[[:xdigit:]]+|[0-9]+(\.[0-9]+)?)\>"

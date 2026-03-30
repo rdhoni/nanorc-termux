@@ -1,0 +1,42 @@
+## Syntax highlighting for C#.
+
+syntax csharp "\.cs$"
+comment "//"
+
+# Keywords.
+color brightgreen "\<(abstract|as|base|bool|break|byte|case|catch|char|checked|class|const|continue|decimal|default|delegate|do|double|else|enum|event|explicit|extern|false|finally|fixed|float|for|foreach|goto|if|implicit|in|int|interface|internal|is|lock|long|namespace|new|null|object|operator|out|override|params|private|protected|public|readonly|ref|return|sbyte|sealed|short|sizeof|stackalloc|static|string|struct|switch|this|throw|true|try|typeof|uint|ulong|unchecked|unsafe|ushort|using|virtual|void|volatile|while)\>"
+
+# Contextual keywords.
+color brightyellow "\<(add|alias|and|ascending|args|async|await|by|descending|dynamic|equals|file|from|get|global|group|init|into|join|let|managed|nameof|nint|not|notnull|nuint|on|or|orderby|partial|record|remove|required|scoped|select|set|unmanaged|value|var|when|where|with|yield)\>"
+
+# Built-in types.
+color brightred "\<(bool|byte|char|decimal|double|float|int|long|object|sbyte|short|string|uint|ulong|ushort)\>"
+
+# Numbers.
+color cyan "\<[-+]?(0b[01]+|0x[[:xdigit:]]+|[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)([mMdDfFlL])?\>"
+
+# Strings (regular, verbatim, interpolated).
+color brightmagenta "\$?@\"([^\"]|\"\")*\"|\$?\"([^\"\\]|\\.)*\"|'([^'\\]|\\.)*'"
+color brightwhite,blue start="\$\{" end="\}"
+
+# Attributes.
+color brightblue "\[[A-Za-z_][A-Za-z0-9_]*\]"
+
+# Function names.
+color brightcyan "[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\("
+
+# Comments and reminders.
+color brightblue "(^|[[:blank:]])//.*"
+color brightblue start="/\*" end="\*/"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# URLs.
+color brightblue "\<https?://\S+\>"

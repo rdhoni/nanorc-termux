@@ -1,0 +1,29 @@
+## Syntax highlighting for emails.
+
+syntax email "\.eml$"
+
+# Quoted lines.
+color green "^>.*"
+color cyan "^> ?>.*"
+color yellow "^> ?> ?>.*"
+
+# Email addresses.
+color brightmagenta "<[^@]+@[^@]+>"
+
+# URLs.
+color brightblue "(https?|ftp)://\S+\.\S+[^[:space:].)]"
+
+# Signatures, even quoted ones.
+color yellow start="^>* ?-- $" end="^>* ?$"
+
+# Reminders.
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# Generic numbers.
+color cyan "\<[-+]?(0x[[:xdigit:]]+|[0-9]+(\.[0-9]+)?)\>"

@@ -1,0 +1,37 @@
+## Syntax highlighting for Dart.
+
+syntax dart "\.dart$"
+comment "//"
+
+# Keywords.
+color brightgreen "\<(Function|abstract|as|assert|async|await|base|break|case|catch|class|const|continue|covariant|default|deferred|do|dynamic|else|enum|export|extends|extension|external|factory|false|final|finally|for|get|hide|if|implements|import|in|interface|is|late|library|mixin|new|null|of|on|operator|part|required|rethrow|return|sealed|set|show|static|super|switch|sync|this|throw|true|try|type|typedef|var|void|when|while|with|yield)\>"
+
+# Builtins and types.
+color brightred "\<(String|int|double|num|bool|Object|List|Map|Set|Future|Stream|Iterable|Null)\>"
+
+# Numbers.
+color cyan "\<[-+]?(0b[01]+|0x[[:xdigit:]]+|[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)\>"
+
+# Strings.
+color brightmagenta "\"([^\"\\]|\\.)*\"|'([^'\\]|\\.)*'|`([^`\\]|\\.)*`"
+color brightwhite,blue start="\$\{" end="\}"
+
+# Annotations.
+color brightblue "@[A-Za-z_][A-Za-z0-9_]*"
+
+# Function names.
+color brightcyan "[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\("
+
+# Comments and reminders.
+color brightblue "(^|[[:blank:]])//.*"
+color brightblue start="/\*" end="\*/"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# URLs.
+color brightblue "\<https?://\S+\>"

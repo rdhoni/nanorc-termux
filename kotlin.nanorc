@@ -1,0 +1,42 @@
+## Syntax highlighting for Kotlin.
+
+syntax kotlin "\.(kt|kts)$"
+comment "//"
+
+# Hard keywords.
+color brightgreen "\<(as|break|class|continue|do|else|false|for|fun|if|in|interface|is|null|object|package|return|super|this|throw|true|try|typealias|typeof|val|var|when|while)\>"
+color brightgreen "!in|!is|as\?"
+
+# Soft keywords.
+color brightyellow "\<(by|catch|constructor|delegate|dynamic|field|file|finally|get|import|init|param|property|receiver|set|setparam|value|where)\>"
+
+# Modifiers.
+color brightyellow "\<(abstract|actual|annotation|companion|const|crossinline|data|enum|expect|external|final|infix|inline|inner|internal|lateinit|noinline|open|operator|out|override|private|protected|public|reified|sealed|suspend|tailrec|vararg)\>"
+
+# Annotations.
+color brightblue "@[A-Za-z_][A-Za-z0-9_]*"
+
+# Numbers.
+color cyan "\<[-+]?(0[bB][01]+|0[xX][[:xdigit:]]+|[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)\>"
+
+# Strings (regular and triple-quoted).
+color brightmagenta "\"([^\"\\]|\\.)*\"|'([^'\\]|\\.)*'|\"\"\"(.|\n)*?\"\"\""
+
+# Function names.
+color brightcyan "[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\("
+
+# Comments and reminders.
+color brightblue "(^|[[:blank:]])//.*"
+color brightblue start="/\*" end="\*/"
+color brightwhite,yellow "\<(TODO|FIXME|XXX|HACK|NOTE)\>"
+
+# Trailing whitespace.
+color ,green "[[:space:]]+$"
+
+# Mixed tabs and spaces.
+color ,red "( +	+|	+ +)"
+
+# Generic strings.
+color brightmagenta ""([^"\\]|\\.)*"|'([^'\\]|\\.)*'"
+# URLs.
+color brightblue "\<https?://\S+\>"
